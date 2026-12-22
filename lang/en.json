@@ -1,0 +1,35 @@
+{
+  "TYPES": {
+    "RegionBehavior": {
+      "pf1-lighting-obstruction.obstruction": "Obstruction"
+    }
+  },
+  "PF1OBSTRUCTION": {
+    "Name": "Tooltip name",
+    "Category": "Obstruction kind",
+    "CategoryHint": "Actor Senses → Obstruction sight selects bypasses for these categories.",
+    "Vision": "Vision",
+    "Obscured": "Obscured",
+    "Blocked": "Blocked completely",
+    "Distance": "Visibility depth",
+    "DistanceHint": "In scene distance units. Measured through the area beyond the token's outer edge, including while entering. Clear space and holes do not consume this distance.",
+    "Visibility": "Visibility retained (%)",
+    "VisibilityHint": "The retained fraction becomes the distance you can see through the area. Rain retains 50%; severe storms retain 25%. The creature's total sight range still applies.",
+    "Baseline": "Normal visibility",
+    "BaselineHint": "Automatic follows lighting and senses: darkvision 60 ft at 25% allows 15 ft through the area. Unlimited sight in sufficient light stays unlimited. Manual uses the depth field instead.",
+    "Magical": "Magical obstruction",
+    "MagicalHint": "Used by senses that distinguish magical from mundane effects. No spell level is needed.",
+    "Creator": "Creator",
+    "CreatorHint": "For abilities that see through a particular creature's magical effects.",
+    "Notes": "Rules notes",
+    "NotesHint": "Shown to players in the light-level tooltip. Use {depth} for the current visibility depth.",
+    "Kind": {
+      "mist": "Mist",
+      "fog": "Fog",
+      "smoke": "Smoke",
+      "rain": "Rain",
+      "sleet": "Sleet",
+      "snow": "Snow"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "pf1-lighting-obstruction",
+  "title": "PF1 Lighting: Obstructions",
+  "description": "Adds environmental obstructions, visibility depth, and actor and item sight rules to PF1 Lighting.",
+  "version": "1.0.0-alpha.3",
+  "compatibility": {
+    "minimum": "14.371",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf1",
+        "type": "system",
+        "compatibility": {
+          "minimum": "12.0",
+          "verified": "12.1",
+          "maximum": "12.999"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "pf1-lighting",
+        "type": "module",
+        "compatibility": {
+          "minimum": "0.3.0",
+          "verified": "0.3.0"
+        },
+        "manifest": "https://github.com/Hamilcarbarcas/pf1-lighting/releases/latest/download/module.json"
+      }
+    ],
+    "conflicts": [
+      {
+        "id": "pf1-vision",
+        "type": "module"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/obstruction.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "RegionBehavior": {
+      "obstruction": {}
+    }
+  },
+  "readme": "README.md",
+  "license": "LICENSE"
+}
