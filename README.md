@@ -1,5 +1,14 @@
 # PF1 Lighting: Obstructions
 
+## Project versions
+
+| System | Source | Version |
+| --- | --- | --- |
+| PF1 v12 | repository root | 1.0.0-alpha.3 |
+
+The versioned distributions are in `dist/`. Pre-release versions are marked `alpha`.
+
+
 An independent add-on for Foundry VTT 14.371+, Pathfinder 1e 12 and [PF1 Lighting](https://github.com/Hamilcarbarcas/pf1-lighting) 0.3.0 or later. This build targets the 0.3.0 API and configuration sheets.
 
 ## Install
