@@ -4,7 +4,7 @@
 
 | System | Source | Version |
 | --- | --- | --- |
-| PF1 v12 | repository root | 1.0.0-alpha.3 |
+| PF1 v12 | repository root | 1.0.0-alpha.5 |
 
 The versioned distributions are in `dist/`. Pre-release versions are marked `alpha`.
 
@@ -17,7 +17,7 @@ An independent add-on for Foundry VTT 14.371+, Pathfinder 1e 12 and [PF1 Lightin
 2. Install PF1 Lighting. Extract the **pf1-v12** ZIP into `Data/modules/pf1-lighting-obstruction/` so that folder directly contains `module.json`.
 3. Restart Foundry, enable **PF1 Lighting** and **PF1 Lighting: Obstructions**, then reload connected clients. Foundry lists PF1 Lighting as a required module. Keep PF1 Vision disabled.
 
-The **project** ZIP contains the source directory, tests, build script and the installable ZIP in `dist/`. Extract it under your Code directory for development.
+For development, use this repository, which contains the source, tests and build script.
 
 ## Configure an area
 

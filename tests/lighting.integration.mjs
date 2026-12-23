@@ -228,6 +228,17 @@ for (const prefix of ["config","light"]) test(prefix+" sheet integrates into Lig
   emit(hook,app,form);
   const picker=form.querySelector("[data-area-picker]");
   assert.ok(picker);
+  const upstream=field("flags.pf1-lighting.config.preset");
+  const [custom,illumination,obstructions]=picker.children;
+  assert.equal(picker.children.length,3);
+  assert.equal(custom.value,"custom");
+  assert.equal(illumination.tagName,"OPTGROUP");
+  assert.equal(illumination.label,"Illumination");
+  assert.equal(obstructions.tagName,"OPTGROUP");
+  assert.equal(obstructions.label,"Obstructions");
+  assert.deepEqual([...illumination.querySelectorAll("option")].map(option=>option.value),
+    [...upstream.options].filter(option=>option.value!=="custom").map(option=>option.value));
+  assert.equal(picker.value,"custom");
   const type=form.querySelector('select[data-drives="'+prefix+'.negative"]');
   assert.equal(new FormData(form).has(FLAG+".kind"),false);
   change(picker,"area:pf1Obstruction.fog");

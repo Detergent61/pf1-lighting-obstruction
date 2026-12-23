@@ -33,6 +33,12 @@ export function injectControls(app, element, prefix) {
   picker.removeAttribute("id");
   picker.setAttribute("aria-label", "Preset");
   picker.dataset.areaPicker = "";
+  const illumination = document.createElement("optgroup");
+  illumination.label = "Illumination";
+  for (const option of [...picker.options]) {
+    if (option.value !== "custom") illumination.append(option);
+  }
+  picker.append(illumination);
   const group = document.createElement("optgroup");
   group.label = "Obstructions";
   for (const [key, preset] of Object.entries(presets)) group.append(new Option(preset.label, "area:" + key));
