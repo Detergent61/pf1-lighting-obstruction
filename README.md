@@ -1,54 +1,57 @@
 # PF1 Lighting: Obstructions
 
-## Project versions
+Adds environmental obstruction presets to ambient lights and token lights, plus an Obstruction region behavior for irregular areas. Presets can set visibility depth and display rules notes without producing light.
 
-| System | Source | Version |
-| --- | --- | --- |
-| PF1 v12 | repository root | 1.0.0-alpha.5 |
+---
 
-The versioned distributions are in `dist/`. Pre-release versions are marked `alpha`.
+## Requirements
 
+- Pathfinder 1e 12.x on Foundry VTT 14.371 or later in v14.
+- [PF1 Lighting](https://github.com/Hamilcarbarcas/pf1-lighting) 0.3.0 or later is required.
+- PF1 Vision conflicts with this add-on and must be disabled.
 
-An independent add-on for Foundry VTT 14.371+, Pathfinder 1e 12 and [PF1 Lighting](https://github.com/Hamilcarbarcas/pf1-lighting) 0.3.0 or later. This build targets the 0.3.0 API and configuration sheets.
+---
 
-## Install
+## Obstruction Areas
 
-1. Back up the world before switching from PF1 Vision. Disable PF1 Vision in Manage Modules.
-2. Install PF1 Lighting. Extract the **pf1-v12** ZIP into `Data/modules/pf1-lighting-obstruction/` so that folder directly contains `module.json`.
-3. Restart Foundry, enable **PF1 Lighting** and **PF1 Lighting: Obstructions**, then reload connected clients. Foundry lists PF1 Lighting as a required module. Keep PF1 Vision disabled.
+Adds environmental obstruction presets to ambient lights and token lights, plus an Obstruction region behavior for irregular areas. Presets can set visibility depth and display rules notes without producing light.
 
-For development, use this repository, which contains the source, tests and build script.
+---
 
-## Configure an area
+## Obstruction Sight
 
-- In an ambient light or a token's light settings, select a preset from **Obstructions** in PF1 Lighting's preset list, or choose **Obstruction** as the type. Use the normal radius, angle, rotation, walls and activation controls. Native coloration animations such as fog can show the area without illuminating it.
-- For an irregular shape, draw a Region and add the **Obstruction** behavior. Configure the Region's bottom and top elevations. Both boundaries are inclusive. Holes stay clear. Disabled behaviors have no effect.
-- Edit the shared table in **Configure Settings → PF1 Lighting: Obstructions → Obstruction Presets**. Presets supply starting values. Editing a preset leaves previously placed areas unchanged.
-- On a character or NPC, open **Senses → Obstruction sight**. Saving actor senses keeps temporary grants on their items.
-- On an item's **Changes** tab, select the edit icon beside **Obstruction Sight**, just below **Enabled Flags**. Rules apply while the item or buff is active and obstruction sight is enabled.
-- Turn on **Show light level** in PF1 Lighting or press **Alt+L**. Hover over an area or a token to see the obstruction name and any rules notes below the light level. A blank name uses the category. Overlapping areas share the chip. Players only see visible areas, and PF1 Lighting's GM-only setting applies.
-- In rules notes, `{depth}` displays the configured depth in scene units. Miss chances, movement costs and penalties are reminders.
+Actor and item sight rules can ignore categories, grant a minimum depth, or alter visibility under configured conditions. Multiple areas and region holes are accounted for when determining sight.
 
-## Visibility
+---
 
-Limited visibility counts distance inside the area. A viewer 20 ft from a fog bank with 5 ft of visibility can see 25 ft along that line. A thinner patch may be seen through. Clear gaps and holes cost no distance. Islands of the same Region share one depth allowance. Separate areas have independent allowances. When entering or standing inside, depth starts beyond the token's outer edge.
+## Light-Level Readout
 
-Blocked areas stop sight on entry, including darkvision. Reduced visibility retains a percentage of a manual depth or the observer's available range. For example, 25% of darkvision 60 ft gives 15 ft of depth in darkness. Unlimited ordinary sight remains unlimited in sufficient light. **No sight cutoff** only displays the notes.
+PF1 Lighting’s light-level chip can display obstruction names and notes on hover. Its preset menu separates illumination and obstruction presets under their own headings.
 
-A rule can ignore specified categories, ignore them within a range, set a minimum depth, or multiply the depth. The best applicable benefit wins. Magical status, creator and a designated target can qualify a rule. A target-only exception applies to detection of that target and leaves the terrain hidden. Nonvisual detection remains with PF1 and PF1 Lighting.
+---
 
-## Switching from Vision
+## Installation
 
-The add-on reads existing permanent rules at `system.traits.senses.obstruction`, legacy Ignore text, and earlier item and area flags. New item and light edits use the add-on's own namespace. A previous PF1 Vision world preset table supplies obstruction entries until you save the add-on's own table. The add-on does not rewrite the old table or the lighting module's presets.
+- **PF1 v12:** version 1.0.5, source in the repository root.
 
-Earlier Obstruction and Adjust Vision behaviors set to obstruction are read where Foundry retains the inactive module's data. For editing, recreate those behaviors as **Obstruction** and disable or remove the old behavior. Check them on a backup scene before using them in play. Lighting tiers, spells, Sightless and other PF1 Vision settings are outside this transfer. Configure those in PF1 Lighting.
+Download the appropriate ZIP from the repository’s [Releases](../../releases) page. Shut down Foundry and extract it. Place the extracted module folder in `Data/modules`; if the archive contains files at its root, place those files inside a `Data/modules/pf1-lighting-obstruction` folder. Confirm that `Data/modules/pf1-lighting-obstruction/module.json` exists. Enable the module and its required dependencies in the world. Install only the distribution matching your PF1 and Foundry versions; both release lines use the same module ID.
 
-## Development and checks
+These repositories are private, so Foundry cannot use an unauthenticated GitHub release URL as an automatic installation or update manifest. Download the ZIP from GitHub when updating.
 
-Use Node 24 with the development dependencies from `package.json`. Run `npm test` for the independent tests. Run `npm run test:lighting` for a separate process that imports the installed Lighting API, visibility and form code and uses the PF1 source map. It defaults to the Windows Foundry data directory. Set `FOUNDRY_DATA` to a different Data directory when needed. Foundry and PIXI objects are simulated in these checks. Run `pwsh -NoProfile -File build.ps1` to build both archives.
+---
 
-For a live check, give one observer Mistsight and another ordinary sight. Place a target more than 5 ft inside Fog and check both viewpoints. Toggle a Goz Mask buff, try a Region with a hole, move a token carrying fog, and switch its light back to Torch. Verify light and sight on a second client.
+## Usage
+
+Select an Obstructions preset in a light’s settings, or add an Obstruction behavior to a Region. Configure actor rules under **Senses → Obstruction sight** and item rules under **Changes → Obstruction Sight**. See the [detailed guide](docs/previous-readme.md) for visibility, presets, and migration from PF1 Vision.
+
+---
+
+## License
+
+See [LICENSE](LICENSE) for the GNU General Public License.
+
+---
 
 ## Credits
 
-The obstruction engine, controls and tests derive from PF1 Vision 3.0.0-alpha.5 and the earlier PF1 Lighting: Obstructions extension. PF1 Lighting by Hamilcarbarcas supplies the lighting model, source handling and visibility masks. This add-on is independent of the upstream author. The add-on is distributed under GPL-3.0. See LICENSE.
+An add-on to [PF1 Lighting](https://github.com/Hamilcarbarcas/pf1-lighting) by Hamilcarbarcas. It relies on PF1 Lighting for the underlying illumination features.

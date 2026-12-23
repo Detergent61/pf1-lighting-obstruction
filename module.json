@@ -2,7 +2,7 @@
   "id": "pf1-lighting-obstruction",
   "title": "PF1 Lighting: Obstructions",
   "description": "Adds environmental obstructions, visibility depth, and actor and item sight rules to PF1 Lighting.",
-  "version": "1.0.0-alpha.5",
+  "version": "1.0.5",
   "compatibility": {
     "minimum": "14.371",
     "verified": "14.371",
