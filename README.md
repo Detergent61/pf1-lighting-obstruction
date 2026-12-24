@@ -60,9 +60,13 @@ The add-on can read several legacy PF1 Vision obstruction settings and flags. Ol
 
 - **PF1 v12:** version 1.0.5, source in the repository root.
 
-Download the appropriate ZIP from the repository’s [Releases](../../releases) page. Shut down Foundry and extract it. Place the extracted module folder in `Data/modules`; if the archive contains files at its root, place those files inside a `Data/modules/pf1-lighting-obstruction` folder. Confirm that `Data/modules/pf1-lighting-obstruction/module.json` exists. Enable the module and its required dependencies in the world. Install only the distribution matching your PF1 and Foundry versions; both release lines use the same module ID.
+To install through Foundry, open **Add-on Modules → Install Module** and paste the appropriate manifest URL:
 
-These repositories are private, so Foundry cannot use an unauthenticated GitHub release URL as an automatic installation or update manifest. Download the ZIP from GitHub when updating.
+- **PF1 v12 / Foundry 14:** `https://raw.githubusercontent.com/Detergent61/pf1-lighting-obstruction/main/module.json`
+
+Enable the module and its required dependencies in the world. Foundry uses this manifest to check the corresponding release line for updates. Install only the distribution matching your PF1 and Foundry versions.
+
+Existing copies installed from an older ZIP may not have update metadata. To enable updates, install the appropriate manifest or replace the module once with the matching `-foundry.zip` from [Releases](../../releases). For manual installation, shut down Foundry and ensure the extracted files are in `Data/modules/pf1-lighting-obstruction/` with `module.json` directly inside that folder.
 
 ---
 
